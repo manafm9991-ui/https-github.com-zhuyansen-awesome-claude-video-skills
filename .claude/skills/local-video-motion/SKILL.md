@@ -1,0 +1,17 @@
+---
+name: local-video-motion
+description: Produce a local MP4 with smooth, code-driven motion graphics, Arabic-ready layouts and playback checks. Use for animated explainer videos, kinetic typography, SVG reveals and shape transitions.
+disable-model-invocation: true
+---
+
+# Local video motion
+
+Use `/local-video-motion` with a scene brief. This skill is instructions, not a bundled animation engine. Use a trusted version already installed in the project of [HyperFrames](https://github.com/heygen-com/hyperframes), its local browser renderer, and FFmpeg. If any dependency is absent, list it and wait for approval before installing or downloading anything. The local renderer is Apache-2.0 and requires Node.js 22.19+ and FFmpeg. No cloud rendering, registry assets, telemetry, provider sign-ins, credentials, or paid media are needed for this workflow. Use only locally available, approved assets and dependencies. Never upload or publish the project or output as part of this skill.
+
+1. **Plan a short motion proof first.** Keep the supplied scene, script and wording unchanged unless asked. Pick one clear movement with a beginning, change and landing. Decide what should move continuously and what should stay still so it can be read. A hold for reading is different from an unintended hold in the middle of a move.
+2. **Design for the final frame.** Honor the requested ratio. For a vertical phone preview, use 9:16 and keep important labels away from all edges. For Arabic text, use a licensed font with Arabic shaping, set `lang="ar"` and `dir="rtl"`, and animate an intact word, phrase, line or label. Do not split Arabic into separate letters for motion. Ensure the intended font has loaded before rendering and visually check mixed numbers and punctuation.
+3. **Animate the scene, not the page.** Build an editable HTML/CSS/SVG composition. Place motion on a paused, seekable GSAP timeline driven by the renderer. Use time-based easing and overlapping moves: a path draws, a shape deforms, or objects move at slightly different speeds to show depth. Prefer transform and opacity over per-frame layout changes. Give each element a defined initial and final state; never leave a pop at a scene boundary. If comparing styles, keep content, palette and duration fixed.
+4. **Render real frames.** Preview both halfway through the movement and at the end. For a smooth-motion vertical sample, prefer 60 fps if the delivery target supports it. Render from the original timeline at that rate; do not duplicate frames to increase the number on the label. Export a compatible H.264 MP4 and retain editable sources. Use the installed command's help for the matching render options.
+5. **Verify the exported MP4.** Check frame rate, resolution, duration, timestamps and full decode. Inspect phone-size frames, including the fastest move and both sides of a transition. Watch the exported file at normal speed. Where it looks jerky, compare consecutive frames in active motion for repeats followed by jumps. Fix how the motion is staged or eased before increasing fps. Confirm Arabic shaping and readable settled text. Say which file was checked; don't claim to have tested playback in an app or on a device you didn't use.
+
+References: [local renderer](https://github.com/heygen-com/hyperframes), [GSAP and seekable timelines](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx). The `gsap-core` and `gsap-timeline` skills in this pack cover easing and sequencing.
